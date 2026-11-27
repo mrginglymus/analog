@@ -63,6 +63,7 @@ export function oxcDtsPlugin(pkgDir: string): Plugin {
           const source = readFileSync(sourceFile, 'utf-8');
           const result = isolatedDeclarationSync(sourceFile, source, {
             sourcemap: false,
+            stripInternal: true,
           });
 
           if (result.code) {
@@ -96,6 +97,7 @@ export function oxcDtsPlugin(pkgDir: string): Plugin {
           const source = readFileSync(tsFile, 'utf-8');
           const result = isolatedDeclarationSync(tsFile, source, {
             sourcemap: false,
+            stripInternal: true,
           });
 
           if (result.code) {
